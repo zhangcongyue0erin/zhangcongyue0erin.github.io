@@ -13,7 +13,7 @@
  const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])
  window.openAsset=async path=>{
   for(let i=0;i<3;i++)try{
-   const r=await fetch(path+'.bin'+(path==='journey'?'?v=mint3':''),{cache:i?'reload':path==='journey'?'no-cache':'default'})
+   const r=await fetch(path+'.bin'+(path==='journey'?'?v=mint4':''),{cache:i?'reload':path==='journey'?'no-cache':'default'})
    if(!r.ok)throw Error()
    const data=await r.arrayBuffer()
    return await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),additionalData:new TextEncoder().encode(path)},key,data.slice(12))
