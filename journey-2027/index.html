@@ -11,9 +11,10 @@
  if(!/^[\w-]{43}$/.test(code)){state.textContent='请打开包含 # 后内容的完整邀请链接';return}
  try{
  const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+ window.freshQuery='?visit='+Date.now().toString(36)
  window.openAsset=async path=>{
   for(let i=0;i<3;i++)try{
-   const r=await fetch(path+'.bin'+(path==='journey'?'?v=stage27':''),{cache:i?'reload':path==='journey'?'no-cache':'default'})
+   const r=await fetch(path+'.bin'+window.freshQuery+'&attempt='+i,{cache:'no-store'})
    if(!r.ok)throw Error()
    const data=await r.arrayBuffer()
    return await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),additionalData:new TextEncoder().encode(path)},key,data.slice(12))

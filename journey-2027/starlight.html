@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer"><title>2026 → 2027</title>
+<style>body{margin:0;display:grid;place-content:center;text-align:center;height:100dvh;background:radial-gradient(ellipse at 50% 40%,#243851,#060e21);color:#ffdfaf;font:16px serif}b{font:italic 64px Georgia}p{letter-spacing:2px;font-size:14px}</style>
+<body><b>2026</b><p id="state">✧　正在准备旅程　✧</p>
+<script>
+(async()=>{
+ const state=document.getElementById('state')
+ const code=location.hash.slice(1)
+ if(!/^[\w-]{43}$/.test(code)){state.textContent='请打开包含 # 后内容的完整邀请链接';return}
+ try{
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+ window.freshQuery='?visit='+Date.now().toString(36)
+ window.openAsset=async path=>{
+  for(let i=0;i<3;i++)try{
+   const r=await fetch(path+'.bin'+window.freshQuery+'&attempt='+i,{cache:'no-store'})
+   if(!r.ok)throw Error()
+   const data=await r.arrayBuffer()
+   return await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),additionalData:new TextEncoder().encode(path)},key,data.slice(12))
+  }catch(err){if(i===2)throw err;await new Promise(ok=>setTimeout(ok,500))}
+ }
+ const page=new TextDecoder().decode(await window.openAsset('journey'))
+ document.open();document.write(page);document.close()
+ }catch(e){state.textContent='未能打开旅程，请检查完整链接并刷新'}
+})()
+</script></body></html>
